@@ -1,0 +1,632 @@
+datasets:
+  - id: geography
+    title: British Columbia census geography and rural classification
+    loader: geography
+    priority: 1
+    owner: Statistics Canada
+    source_url: https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/index2021-eng.cfm
+    public_availability: public
+    internal_access_required: false
+    geographic_resolution: Dissemination block, with DA, CSD, CD, CMA/CA, population centre, economic region, and province
+    occupational_resolution: none
+    industrial_resolution: none
+    reference_periods: 2021 Census
+    frequency: Five years
+    download_method: Statistics Canada GeoSuite attribute service and GeoSuite 2021 boundary service. Official boundary zip files are attempted first.
+    observation_class: directly_observed
+    policy_applications: Rural and urban classification, geographic lookup, and joins for every other dataset.
+    quality_limitations: >
+      The bulk Geographic Attribute File and boundary zip files on www12.statcan.gc.ca
+      are behind a bot challenge on many networks. The hub uses the public GeoSuite
+      services, which carry the same 2021 census identifiers, population, dwellings,
+      land area, and population-centre or rural-area code. Analytical categories use
+      a configurable 250,000 CMA population threshold and are not TFWP eligibility rules.
+      Self-contained labour area polygons are not published.
+
+  - id: census_population
+    title: 2021 Census population and dwelling counts
+    loader: statcan_wds
+    priority: 2
+    owner: Statistics Canada
+    source_url: https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810000801
+    public_availability: public
+    internal_access_required: false
+    geographic_resolution: Province, census division, census subdivision, dissemination area, CMA/CA, and population centre
+    occupational_resolution: none
+    industrial_resolution: none
+    reference_periods: 2021
+    frequency: Five years
+    download_method: Web Data Service full-table CSV
+    observation_class: directly_observed
+    products: [98100002, 98100005, 98100006, 98100008, 98100009, 98100011, 98100015]
+    policy_applications: Population base, rural benchmark, and geographic denominators.
+    quality_limitations: >
+      These are the machine-readable census data tables that make up the population
+      content of the Census Profile. The comprehensive Census Profile characteristic
+      file is a separate multi-gigabyte download and is not mirrored here. Table
+      98-10-0008-01 is the published provincial rural benchmark (634,976 people in
+      British Columbia).
+
+  - id: census_labour
+    title: 2021 Census labour force and education
+    loader: statcan_wds
+    priority: 2
+    owner: Statistics Canada
+    source_url: https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810048501
+    public_availability: public
+    internal_access_required: false
+    geographic_resolution: Province, census division, and census subdivision
+    occupational_resolution: Not in the core labour-force-status table
+    industrial_resolution: Not in the core labour-force-status table
+    reference_periods: 2021 reference week
+    frequency: Five years
+    download_method: Web Data Service full-table CSV
+    observation_class: directly_observed
+    products: [98100485, 98100400]
+    policy_applications: Local labour supply, education, and employment structure.
+    quality_limitations: >
+      Counts are subject to census random rounding and area suppression. Suppressed
+      symbols are retained as null. The education table is large and is filtered to
+      British Columbia after download.
+
+  - id: census_income
+    title: 2021 Census income statistics
+    loader: statcan_wds
+    priority: 4
+    owner: Statistics Canada
+    source_url: https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810005701
+    public_availability: public
+    internal_access_required: false
+    geographic_resolution: Province, census division, and census subdivision
+    occupational_resolution: none
+    industrial_resolution: none
+    reference_periods: 2020 income year, published with the 2021 Census
+    frequency: Five years
+    download_method: Web Data Service full-table CSV
+    observation_class: directly_observed
+    products: [98100057, 98100103]
+    policy_applications: Local income context alongside labour supply.
+    quality_limitations: Income reference year is 2020, not 2021. Low-income flags follow the published census definitions.
+
+  - id: labour_force_survey
+    title: Labour Force Survey
+    loader: statcan_wds
+    priority: 2
+    owner: Statistics Canada
+    source_url: https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028701
+    public_availability: public
+    internal_access_required: false
+    geographic_resolution: Canada and provinces
+    occupational_resolution: none in table 14-10-0287-01
+    industrial_resolution: none in table 14-10-0287-01
+    reference_periods: Monthly from the configured start date (series begins 1976)
+    frequency: Monthly
+    download_method: Web Data Service full-table CSV for table 14-10-0287-01
+    observation_class: directly_observed
+    products: [14100287]
+    policy_applications: Provincial employment, unemployment, and participation monitoring.
+    quality_limitations: >
+      Public monthly characteristics are provincial. Sub-provincial estimates are
+      in the small-area table, not in this extract. Values carry the published
+      scalar and status flags.
+
+  - id: small_area_labour_force
+    title: Small area labour force estimates
+    loader: statcan_wds
+    priority: 2
+    owner: Statistics Canada
+    source_url: https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410048001
+    public_availability: public
+    internal_access_required: false
+    geographic_resolution: Census metropolitan areas, census agglomerations, and self-contained labour areas
+    occupational_resolution: none
+    industrial_resolution: none
+    reference_periods: Monthly from November 2021
+    frequency: Monthly
+    download_method: Web Data Service full-table CSV for table 14-10-0480-01
+    observation_class: estimated
+    products: [14100480]
+    policy_applications: Smaller labour-market monitoring, including areas outside the monthly LFS geography.
+    quality_limitations: >
+      These are model-based small-area estimates, not direct LFS tabulations.
+      The published series starts in November 2021, so earlier 2021 months do
+      not exist. Self-contained labour areas have no public boundary file.
+
+  - id: job_vacancy_wage_survey
+    title: Job Vacancy and Wage Survey
+    loader: statcan_wds
+    priority: 2
+    owner: Statistics Canada
+    source_url: https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410044101
+    public_availability: public
+    internal_access_required: false
+    geographic_resolution: Economic region for table 14-10-0441-01; province or Canada for occupation and industry tables
+    occupational_resolution: NOC unit group in table 14-10-0444-01
+    industrial_resolution: NAICS subsector in table 14-10-0442-01
+    reference_periods: Quarterly from 2015; hub keeps the configured start date forward
+    frequency: Quarterly
+    download_method: Web Data Service full-table CSV
+    observation_class: directly_observed
+    products: [14100441, 14100442, 14100444]
+    policy_applications: Vacancy pressure, offered wages, and occupational demand at the economic-region or provincial scale.
+    quality_limitations: >
+      Vacancy counts are not available for dissemination areas or for a rural
+      subset of an economic region. Suppressed cells stay null. The occupation
+      table is not an economic-region table. Table 14-10-0442-01 is included
+      because industry vacancies are part of the same survey family as the two
+      requested tables.
+
+  - id: business_counts
+    title: Canadian Business Counts
+    loader: statcan_wds
+    priority: 4
+    owner: Statistics Canada
+    source_url: https://www.statcan.gc.ca/en/survey/business/1105
+    public_availability: public
+    internal_access_required: false
+    geographic_resolution: Province, and census subdivision or CMA where a location table exists
+    occupational_resolution: none
+    industrial_resolution: NAICS
+    reference_periods: Semiannual June and December snapshots from 2021
+    frequency: Semiannual
+    download_method: Web Data Service full-table CSV. Each release is a separate product id.
+    observation_class: directly_observed
+    products: [33100395, 33100397, 33100493, 33100495, 33100568, 33100576, 33100661, 33100663, 33100717, 33100719, 33100806, 33100808, 33100761, 33100763, 33100764, 33100766, 33101014, 33101016, 33101095, 33101097, 33101174, 33101176]
+    policy_applications: Local business structure and employer-size context.
+    quality_limitations: >
+      Each release is a static table rather than one time series. Location counts
+      and establishment counts are different concepts. Small cells are suppressed.
+
+  - id: employment_insurance
+    title: Employment Insurance beneficiaries
+    loader: statcan_wds
+    priority: 4
+    owner: Statistics Canada
+    source_url: https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410032301
+    public_availability: public
+    internal_access_required: false
+    geographic_resolution: Province, economic region, and census division
+    occupational_resolution: none in the geographic beneficiary tables
+    industrial_resolution: none
+    reference_periods: Monthly
+    frequency: Monthly
+    download_method: Web Data Service full-table CSV
+    observation_class: directly_observed
+    products: [14100011, 14100323, 14100344]
+    policy_applications: Income-support pressure by region.
+    quality_limitations: Beneficiaries are not unemployed persons and are not a rural vacancy measure. Seasonal adjustment differs by table.
+
+  - id: lmia_positive
+    title: Positive LMIA employer list
+    loader: lmia
+    priority: 2
+    decision: positive
+    package_id: 90fed587-1364-4f33-a9ee-208181dc0b97
+    owner: Employment and Social Development Canada
+    source_url: https://open.canada.ca/data/en/dataset/90fed587-1364-4f33-a9ee-208181dc0b97
+    public_availability: public
+    internal_access_required: false
+    geographic_resolution: Employer municipality and province, as published
+    occupational_resolution: NOC code embedded in the occupation field. The vintage changes across quarters.
+    industrial_resolution: none
+    reference_periods: Quarterly from 2021
+    frequency: Quarterly
+    download_method: Open Government CKAN resource download of the English workbook
+    observation_class: directly_observed
+    policy_applications: Approved TFWP positions by occupation, stream, and municipality.
+    quality_limitations: >
+      The public list is an employer-quarter extract, not a workplace census.
+      A municipality name is matched only to a census subdivision, and only when
+      the name is unique or a close unique match. It is not used to assign a
+      dissemination block or a rural analytical category. Postal codes in the
+      address are not geocoded. NOC vintage is 2011 in early 2021 files and
+      changes in later files. Positions are approved positions, not confirmed hires.
+
+  - id: lmia_negative
+    title: Negative LMIA employer list
+    loader: lmia
+    priority: 2
+    decision: negative
+    package_id: f82f66f2-a22b-4511-bccf-e1d74db39ae5
+    owner: Employment and Social Development Canada
+    source_url: https://open.canada.ca/data/en/dataset/f82f66f2-a22b-4511-bccf-e1d74db39ae5
+    public_availability: public
+    internal_access_required: false
+    geographic_resolution: Employer municipality and province, as published
+    occupational_resolution: NOC code embedded in the occupation field
+    industrial_resolution: none
+    reference_periods: Quarterly from 2021
+    frequency: Quarterly
+    download_method: Open Government CKAN resource download of the English workbook
+    observation_class: directly_observed
+    policy_applications: Negative LMIA activity by occupation and municipality.
+    quality_limitations: Same geographic limits as the positive list. A negative decision is not a count of unfilled local vacancies.
+
+  - id: commuting
+    title: Census commuting flows
+    loader: statcan_wds
+    priority: 4
+    owner: Statistics Canada
+    source_url: https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810045901
+    public_availability: public
+    internal_access_required: false
+    geographic_resolution: Census subdivision of residence and census subdivision of work
+    occupational_resolution: none in table 98-10-0459-01
+    industrial_resolution: none
+    reference_periods: 2021 Census
+    frequency: Five years
+    download_method: Web Data Service full-table CSV
+    observation_class: directly_observed
+    products: [98100459]
+    policy_applications: Residence-to-workplace linkage for later accessibility analysis.
+    quality_limitations: Flows below the census publication threshold are suppressed and stay null. The national file is filtered to British Columbia endpoints after download.
+
+  - id: remoteness
+    title: Index of Remoteness
+    loader: statcan_wds
+    priority: 4
+    owner: Statistics Canada
+    source_url: https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014301
+    public_availability: public
+    internal_access_required: false
+    geographic_resolution: Census subdivision for the 2016 index
+    occupational_resolution: none
+    industrial_resolution: none
+    reference_periods: 2016
+    frequency: Periodic
+    download_method: Web Data Service full-table CSV for table 17-10-0143-01
+    observation_class: estimated
+    data_start: "2016-01-01"
+    products: [17100143]
+    policy_applications: Community accessibility context.
+    quality_limitations: >
+      The automated public table is the 2016 index. A 2021 update has been
+      published as a research article, but it is not a WDS time series. The 2016
+      index is retained as context and is not relabelled as 2021. Census
+      subdivision boundaries changed between 2016 and 2021, so joins are approximate
+      where codes were retired.
+
+  - id: local_area_profiles
+    title: BC Stats local area economic profiles
+    loader: ckan
+    priority: 3
+    owner: BC Stats
+    source_url: https://catalogue.data.gov.bc.ca/dataset/local-area-economic-profiles-dataset
+    public_availability: public
+    internal_access_required: false
+    geographic_resolution: BC Stats economic development areas, with a CSD concordance
+    occupational_resolution: none
+    industrial_resolution: BC Stats sector aggregations and industry concordances
+    reference_periods: Profile vintages 2010, 2015, and 2020. The hub keeps 2020 and later.
+    frequency: Periodic
+    download_method: BC Data Catalogue CSV resources
+    observation_class: estimated
+    resources:
+      - filename: laep-jobs-by-area.csv
+        kind: laep
+        url: https://catalogue.data.gov.bc.ca/dataset/2c941f86-146b-4c99-9241-97ef466fff5e/resource/c2f77cce-8dd0-48d3-9747-af892b1d4a53/download/laep-jobs-by-area.csv
+      - filename: laep-income-dependencies-by-area.csv
+        kind: laep
+        url: https://catalogue.data.gov.bc.ca/dataset/2c941f86-146b-4c99-9241-97ef466fff5e/resource/a68d1e05-2b04-48e7-9ad3-82652ef72a10/download/laep-income-dependencies-by-area.csv
+      - filename: laep-location-quotients-by-area.csv
+        kind: laep
+        url: https://catalogue.data.gov.bc.ca/dataset/2c941f86-146b-4c99-9241-97ef466fff5e/resource/282ebefe-c551-4362-867d-2fac26bc133c/download/laep-location-quotients-by-area.csv
+      - filename: laep-employment-impact-ratios-by-area.csv
+        kind: laep
+        url: https://catalogue.data.gov.bc.ca/dataset/2c941f86-146b-4c99-9241-97ef466fff5e/resource/85011bfe-5ae2-42a4-8b45-decd8edba085/download/laep-employment-impact-ratios-by-area.csv
+      - filename: laep-average-incomes-by-area.csv
+        kind: laep
+        url: https://catalogue.data.gov.bc.ca/dataset/2c941f86-146b-4c99-9241-97ef466fff5e/resource/837813e1-9a52-47eb-8646-813972e37a92/download/laep-average-incomes-by-area.csv
+      - filename: laep-demand-sources-by-area.csv
+        kind: laep
+        url: https://catalogue.data.gov.bc.ca/dataset/2c941f86-146b-4c99-9241-97ef466fff5e/resource/3f00ee47-845a-4324-a23b-7a7fad2e23cc/download/laep-demand-sources-by-area.csv
+      - filename: laep-descriptive-stats-by-area.csv
+        kind: laep
+        url: https://catalogue.data.gov.bc.ca/dataset/2c941f86-146b-4c99-9241-97ef466fff5e/resource/68568485-eddc-4fe3-bf0d-349ccc5a8b0d/download/laep-descriptive-stats-by-area.csv
+      - filename: laep-area-concordances.csv
+        kind: laep
+        url: https://catalogue.data.gov.bc.ca/dataset/2c941f86-146b-4c99-9241-97ef466fff5e/resource/aa93f23d-5ef4-4326-b647-ea6faa5137ed/download/laep-area-concordances.csv
+      - filename: laep-industry-concordances.csv
+        kind: laep
+        url: https://catalogue.data.gov.bc.ca/dataset/2c941f86-146b-4c99-9241-97ef466fff5e/resource/625a5de5-4d7f-4cfe-ac01-3ac10a6cadbc/download/laep-industry-concordances.csv
+    policy_applications: Local industrial structure and economic dependency for rural communities.
+    quality_limitations: >
+      Several indicators are modelled from census and business-register inputs.
+      The letter F is a suppression flag and is stored as null, not zero. The
+      latest catalogue vintage uses a 2020 reference year. Older 2010 and 2015
+      rows are left in the raw file and excluded from the silver extract.
+
+  - id: bc_population
+    title: BC sub-provincial population estimates and projections
+    loader: ckan
+    priority: 3
+    owner: BC Stats
+    source_url: https://catalogue.data.gov.bc.ca/dataset/bc-sub-provincial-population-estimates-and-projections
+    public_availability: public
+    internal_access_required: false
+    geographic_resolution: Province, regional district, municipality, and several service geographies
+    occupational_resolution: none
+    industrial_resolution: none
+    reference_periods: Annual estimates and projections. The hub keeps 2021 and later.
+    frequency: Annual
+    download_method: BC Data Catalogue CSV resources
+    observation_class: estimated
+    resources:
+      - filename: regional-district-population.csv
+        kind: population
+        url: https://catalogue.data.gov.bc.ca/dataset/86839277-986a-4a29-9f70-fa9b1166f6cb/resource/36610a52-6f90-4ed6-946d-587641a490df/download/regional-district-population.csv
+      - filename: municipality-population.csv
+        kind: population
+        url: https://catalogue.data.gov.bc.ca/dataset/86839277-986a-4a29-9f70-fa9b1166f6cb/resource/0e15d04d-127c-457a-b999-20800c929927/download/municipality-population.csv
+      - filename: development-region-population.csv
+        kind: population
+        url: https://catalogue.data.gov.bc.ca/dataset/86839277-986a-4a29-9f70-fa9b1166f6cb/resource/6ec0805b-2f6f-4b63-95e8-d3a818469622/download/development-region-population.csv
+    policy_applications: Population change and the demographic base for labour supply.
+    quality_limitations: >
+      Estimates and projections are produced by BC Stats. They are not census
+      counts. The Type column separates Estimate from Projection. Age rows and
+      the total row are both retained. A total is not the sum of a suppressed age.
+
+  - id: bc_labour_market_outlook
+    title: WorkBC Labour Market Outlook
+    loader: ckan
+    priority: 3
+    owner: WorkBC / BC Stats
+    source_url: https://catalogue.data.gov.bc.ca/dataset/labour-market-outlook
+    public_availability: public
+    internal_access_required: false
+    geographic_resolution: British Columbia and WorkBC regions
+    occupational_resolution: NOC
+    industrial_resolution: WorkBC industry groups, with a NAICS mapping file
+    reference_periods: 10-year outlook, 2025 edition in the current catalogue files
+    frequency: Periodic
+    download_method: BC Data Catalogue Excel resources. The tidy data sheet is used when present.
+    observation_class: estimated
+    resources:
+      - filename: employment-by-occupation-for-bc-and-regions.xlsx
+        kind: excel
+        url: https://catalogue.data.gov.bc.ca/dataset/f9566991-eb97-49a9-a587-5f0725024985/resource/cc893da6-4e83-4fd6-a427-ee59c2b610ef/download/employment-by-occupation-for-bc-and-regions.xlsx
+      - filename: employment-by-industry-for-bc-and-regions.xlsx
+        kind: excel
+        url: https://catalogue.data.gov.bc.ca/dataset/f9566991-eb97-49a9-a587-5f0725024985/resource/1a3be0bc-0aa9-4014-a989-c939a70e0145/download/employment-by-industry-for-bc-and-regions.xlsx
+      - filename: job-openings-by-industry-and-occupation-for-bc.xlsx
+        kind: excel
+        url: https://catalogue.data.gov.bc.ca/dataset/f9566991-eb97-49a9-a587-5f0725024985/resource/776e3415-ca72-4677-8b8b-041b429bfc7e/download/job-openings-by-industry-and-occupation-for-bc.xlsx
+      - filename: lmo2025e-wages-by-occupation.xlsx
+        kind: excel
+        url: https://catalogue.data.gov.bc.ca/dataset/f9566991-eb97-49a9-a587-5f0725024985/resource/620c6335-f043-496d-9262-c5cf4cc412a6/download/lmo2025e-wages-by-occupation.xlsx
+      - filename: lmo-2025e-industry-naics-and-mapping.xlsx
+        kind: excel
+        url: https://catalogue.data.gov.bc.ca/dataset/f9566991-eb97-49a9-a587-5f0725024985/resource/55134697-3859-46ef-aae5-fd43b59cdd9d/download/lmo-2025e-industry-naics-and-mapping.xlsx
+      - filename: high-opportunity-occupations-bc-and-regions.xlsx
+        kind: excel
+        url: https://catalogue.data.gov.bc.ca/dataset/f9566991-eb97-49a9-a587-5f0725024985/resource/4f290b0d-9c78-4d8f-9c50-83a3b64bc3b4/download/high-opportunity-occupations-bc-and-regions.xlsx
+    policy_applications: Regional and occupational employment projections.
+    quality_limitations: Figures are projections, not observed employment. Region names follow the WorkBC geography, which is coarser than a census subdivision.
+
+  - id: bc_business_counts
+    title: BC business location counts
+    loader: ckan
+    priority: 4
+    owner: BC Stats
+    source_url: https://catalogue.data.gov.bc.ca/dataset/number-of-businesses
+    public_availability: public
+    internal_access_required: false
+    geographic_resolution: Regional district, development region, CMA/CA, and census subdivision
+    occupational_resolution: none
+    industrial_resolution: NAICS
+    reference_periods: Annual location counts. The hub keeps dates from 2021.
+    frequency: Annual
+    download_method: BC Data Catalogue CSV. The machine-readable DATE table embedded in each file is used.
+    observation_class: directly_observed
+    resources:
+      - filename: bus_loc_counts_rd_dr.csv
+        kind: business
+        url: https://catalogue.data.gov.bc.ca/dataset/c6893289-f99c-4d03-a891-9de6805fa9ba/resource/b0383f86-aadf-4e7c-91a9-6ce94b61e25b/download/bus_loc_counts_rd_dr.csv
+      - filename: bus_location_counts_cdcsd.csv
+        kind: business
+        url: https://catalogue.data.gov.bc.ca/dataset/c6893289-f99c-4d03-a891-9de6805fa9ba/resource/8e1ca199-f23d-4c7d-8f91-d7e8b572250f/download/bus_location_counts_cdcsd.csv
+      - filename: bus_locations_counts_cma.csv
+        kind: business
+        url: https://catalogue.data.gov.bc.ca/dataset/c6893289-f99c-4d03-a891-9de6805fa9ba/resource/903788b1-53e7-4e9c-aef3-1ca89da1c313/download/bus_locations_counts_cma.csv
+    policy_applications: Local business counts by industry and employment size.
+    quality_limitations: >
+      BC Stats notes that these counts differ slightly from the Statistics Canada
+      Canadian Business Counts release. A dash is a missing value, not zero.
+      The presentation grids earlier in the workbook are not the analytical table.
+
+  - id: bc_employment_assistance
+    title: BC Employment and Assistance caseload
+    loader: ckan
+    priority: 4
+    owner: Province of British Columbia
+    source_url: https://catalogue.data.gov.bc.ca/dataset/bc-employment-and-assistance-program
+    public_availability: public
+    internal_access_required: false
+    geographic_resolution: As published in the caseload file, generally provincial and service regions
+    occupational_resolution: none
+    industrial_resolution: none
+    reference_periods: Monthly caseload history in the current file
+    frequency: Monthly
+    download_method: BC Data Catalogue CSV
+    observation_class: directly_observed
+    resources:
+      - filename: bcea_program.csv
+        kind: delimited
+        url: https://catalogue.data.gov.bc.ca/dataset/c17be172-c264-48d8-82f2-0ce68d0901cb/resource/6ce86859-3017-49e5-95e9-ffa7455d2e04/download/bcea_program.csv
+      - filename: bcea_program_dictionary.csv
+        kind: delimited
+        url: https://catalogue.data.gov.bc.ca/dataset/c17be172-c264-48d8-82f2-0ce68d0901cb/resource/f22acb1d-b687-42b9-9606-6b5b794c2c1c/download/bcea_program_dictionary.csv
+    policy_applications: Supplementary socioeconomic context. Not a labour-force estimate.
+    quality_limitations: Caseloads are administrative counts of assistance, not unemployment.
+
+  - id: bc_regional_districts
+    title: BC regional district boundaries
+    loader: regional_districts
+    priority: 1
+    owner: Province of British Columbia
+    source_url: https://catalogue.data.gov.bc.ca/dataset/d1aff64e-dbfe-45a6-af97-582b7f6418b9
+    public_availability: public
+    internal_access_required: false
+    geographic_resolution: Regional district
+    occupational_resolution: none
+    industrial_resolution: none
+    reference_periods: Current legal administrative boundaries
+    frequency: As updated by the province
+    download_method: BC Geographic Warehouse WFS GeoJSON
+    observation_class: directly_observed
+    resources:
+      - filename: regional_districts.geojson
+        url: https://openmaps.gov.bc.ca/geo/pub/WHSE_LEGAL_ADMIN_BOUNDARIES.ABMS_REGIONAL_DISTRICTS_SP/ows
+    policy_applications: Provincial administrative geography. Census divisions are the statistical counterparts.
+    quality_limitations: >
+      In British Columbia, 2021 census divisions correspond to regional districts,
+      but the legal boundary and the census boundary are maintained separately.
+      Both are stored. The census division is the join key for statistical tables.
+
+  - id: digital_road_atlas
+    title: Digital Road Atlas
+    loader: road_inventory
+    priority: 4
+    owner: Province of British Columbia
+    source_url: https://catalogue.data.gov.bc.ca/dataset/digital-road-atlas-dra-master-partially-attributed-roads
+    public_availability: public
+    internal_access_required: false
+    geographic_resolution: Road segment
+    occupational_resolution: none
+    industrial_resolution: none
+    reference_periods: Current public geodatabase
+    frequency: Periodic
+    download_method: Direct geodatabase download from the BC object store
+    observation_class: directly_observed
+    resources:
+      - filename: dgtl_road_atlas.gdb.zip
+        url: https://nrs.objectstore.gov.bc.ca/itqlyp/DRA_Public/dgtl_road_atlas.gdb.zip
+    policy_applications: Future commuting and accessibility analysis.
+    quality_limitations: >
+      The hub stores the original geodatabase and a layer inventory. Road segments
+      are not loaded into the analytical fact tables in Stage 1 because the atlas
+      is a network input for a later accessibility model, not a labour statistic.
+
+  - id: cops
+    title: Canadian Occupational Projection System
+    loader: manual
+    priority: 4
+    owner: Employment and Social Development Canada
+    source_url: https://occupations.esdc.gc.ca/
+    public_availability: partial
+    internal_access_required: false
+    geographic_resolution: National, with limited provincial products
+    occupational_resolution: NOC
+    industrial_resolution: Limited
+    reference_periods: Periodic projection rounds
+    frequency: Periodic
+    download_method: Manual. The COPS site is an interactive application without a stable bulk file.
+    observation_class: estimated
+    manual_instructions: |
+      COPS does not publish a stable bulk download that this hub can call.
+      Export the occupational projection workbook from https://occupations.esdc.gc.ca/
+      and save it as data/raw/manual/cops/cops.xlsx. The next refresh will ingest it.
+      Do not type projected values into the database by hand.
+    policy_applications: National occupational shortage context for later comparison with BC projections.
+    quality_limitations: No automated file is available. The hub does not create substitute projections.
+
+  - id: bc_pnp
+    title: BC Provincial Nominee Program statistical reports
+    loader: manual
+    priority: 4
+    owner: Province of British Columbia
+    source_url: https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-provincial-nominee-program
+    public_availability: partial
+    internal_access_required: false
+    geographic_resolution: Province and, in some reports, region
+    occupational_resolution: Varies by report
+    industrial_resolution: Varies by report
+    reference_periods: Annual statistical reports
+    frequency: Annual
+    download_method: Manual. Reports are published as PDF or HTML rather than a catalogue CSV.
+    observation_class: directly_observed
+    manual_instructions: |
+      Save the statistical tables you are allowed to redistribute as CSV or Excel
+      in data/raw/manual/bc_pnp/. The hub will not scrape the program website.
+    policy_applications: Regional and occupational immigration context.
+    quality_limitations: Public reports are not a microdata file. Nominee counts are not TFWP counts.
+
+  - id: bc_tfw_registry
+    title: BC Temporary Foreign Worker employer registry
+    loader: unavailable
+    priority: 5
+    owner: Province of British Columbia
+    source_url: https://services.labour.gov.bc.ca/TFWRegistrationSearch/
+    public_availability: not_bulk
+    internal_access_required: true
+    geographic_resolution: Employer search result, not a published extract
+    occupational_resolution: Unknown until a data share is in place
+    industrial_resolution: Unknown until a data share is in place
+    reference_periods: Current registry
+    frequency: Continuous
+    download_method: Not automated. The registry is a search application, and the hub does not scrape it.
+    observation_class: unavailable
+    policy_applications: Employer registration coverage for TFWP analysis.
+    quality_limitations: >
+      No public bulk file was found. Searching the website one employer at a time
+      is not a statistical extract and is not implemented. Internal access would
+      be required for a complete registry.
+
+  - id: workbc_service_reports
+    title: WorkBC employment-service outcome reports
+    loader: manual
+    priority: 5
+    owner: WorkBC
+    source_url: https://www.workbc.ca/
+    public_availability: partial
+    internal_access_required: true
+    geographic_resolution: Program region where a public report exists
+    occupational_resolution: Usually none
+    industrial_resolution: Usually none
+    reference_periods: Program year
+    frequency: Annual
+    download_method: Manual. Public narrative reports are not a case-level file.
+    observation_class: unavailable
+    manual_instructions: |
+      The Labour Market Outlook files are ingested separately. Outcome and
+      job-seeker microdata are not public. If a public statistical table is
+      released as CSV or Excel, place it in data/raw/manual/workbc_service_reports/.
+    policy_applications: Employment-service performance. Not a substitute for unemployment.
+    quality_limitations: Case-level job-seeker and outcome data require an internal data share.
+
+  - id: sla_boundaries
+    title: Self-contained labour area boundaries
+    loader: unavailable
+    priority: 5
+    owner: Statistics Canada
+    source_url: https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410048001
+    public_availability: names_only
+    internal_access_required: true
+    geographic_resolution: Self-contained labour area names in table 14-10-0480-01
+    occupational_resolution: none
+    industrial_resolution: none
+    reference_periods: 2021 geography used by the small-area estimates
+    frequency: Occasional
+    download_method: Not available. Labour-area statistics are ingested. Polygons are not published.
+    observation_class: unavailable
+    policy_applications: Mapping small-area estimates.
+    quality_limitations: Names and estimates are stored. No polygon is invented for an area that has no boundary file.
+
+  - id: esdc_workplace_lmia
+    title: Workplace-level LMIA microdata
+    loader: unavailable
+    priority: 5
+    owner: Employment and Social Development Canada
+    source_url: https://www.canada.ca/en/employment-social-development/services/foreign-workers.html
+    public_availability: not_public
+    internal_access_required: true
+    geographic_resolution: Workplace
+    occupational_resolution: NOC
+    industrial_resolution: NAICS, if collected on the application
+    reference_periods: Application and decision dates
+    frequency: Continuous
+    download_method: Not public
+    observation_class: unavailable
+    policy_applications: Exact rural TFWP demand, cap utilization, and hires.
+    quality_limitations: The public employer list cannot answer workplace-level rural questions. No synthetic workplace file is created.

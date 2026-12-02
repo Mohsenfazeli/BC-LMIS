@@ -1,0 +1,93 @@
+# 2021 Census geographic reference for British Columbia.
+# Attribute rows come from the Statistics Canada GeoSuite service, which exposes
+# the 2021 Geographic Attribute File. Boundary polygons come from the GeoSuite
+# 2021 map service (Geosuite2021_Jan2022) and are stored in EPSG:4326.
+# The cartographic/digital boundary zip files on www12.statcan.gc.ca are also
+# attempted; that host currently presents a bot challenge from many networks.
+boundary_version: "2021 Census, GeoSuite service Geosuite2021_Jan2022"
+census_vintage: 2021
+cma_type_code: "B"
+ca_type_codes: ["D", "K"]
+outside_cma_type_codes: ["G", "H", "I", "J"]
+# Analytical categories are not Temporary Foreign Worker Program eligibility rules.
+analytical_categories:
+  large_cma_urban: "Large CMA — Urban"
+  large_cma_rural: "Large CMA — Rural"
+  small_cma_urban: "Small CMA — Urban"
+  small_cma_rural: "Small CMA — Rural"
+  outside_cma_urban: "Outside CMA — Urban"
+  outside_cma_rural: "Outside CMA — Rural"
+collections:
+  - id: economic_region
+    parent_level: PR
+    child_level: ER
+    parent: province
+  - id: census_division
+    parent_level: PR
+    child_level: CD
+    parent: province
+  - id: census_consolidated_subdivision
+    parent_level: PR
+    child_level: CCS
+    parent: province
+  - id: cma_ca
+    parent_level: PR
+    child_level: MET_NMET
+    parent: province
+  - id: dissemination_area
+    parent_level: PR
+    child_level: DA
+    parent: province
+  - id: dissemination_block
+    parent_level: PR
+    child_level: DB
+    parent: province
+  - id: population_centre
+    parent_level: CAN
+    child_level: POPCTR
+    parent: canada
+    filter_province: true
+  - id: rural_area
+    parent_level: CAN
+    child_level: RA
+    parent: canada
+    filter_province: true
+layers:
+  - id: province
+    service_layer: 3
+    where: "DGuid = '2021A000259'"
+  - id: census_division
+    service_layer: 4
+    where: "DGuid LIKE '2021A000359%'"
+  - id: census_subdivision
+    service_layer: 5
+    where: "DGuid LIKE '2021A000559%'"
+  - id: economic_region
+    service_layer: 7
+    where: "DGuid LIKE '2021S050059%'"
+  - id: cma_ca
+    service_layer: 9
+    where_from: cma_ca
+  - id: population_centre
+    service_layer: 12
+    where_from: population_centre
+  - id: rural_area
+    service_layer: 13
+    where_from: rural_area
+  - id: dissemination_area
+    service_layer: 14
+    where: "DGuid LIKE '2021S051259%'"
+  - id: dissemination_block
+    service_layer: 15
+    where: "DGuid LIKE '2021S051359%'"
+regional_district_wfs: "https://openmaps.gov.bc.ca/geo/pub/WHSE_LEGAL_ADMIN_BOUNDARIES.ABMS_REGIONAL_DISTRICTS_SP/ows"
+digital_road_atlas_url: "https://nrs.objectstore.gov.bc.ca/itqlyp/DRA_Public/dgtl_road_atlas.gdb.zip"
+official_boundary_zips:
+  province: "https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/lpr_000a21a_e.zip"
+  census_division: "https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/lcd_000a21a_e.zip"
+  census_subdivision: "https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/lcsd000a21a_e.zip"
+  dissemination_area: "https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/lda_000a21a_e.zip"
+  dissemination_block: "https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/ldb_000a21a_e.zip"
+  cma_ca: "https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/lcma000a21a_e.zip"
+  population_centre: "https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/lpc_000a21a_e.zip"
+  economic_region: "https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/ler_000a21a_e.zip"

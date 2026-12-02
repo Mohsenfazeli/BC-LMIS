@@ -1,0 +1,236 @@
+{
+  "generated_at": "2026-12-02T19:20:39.498452+00:00",
+  "published_benchmark": {
+    "source": "Statistics Canada, Table 98-10-0008-01",
+    "bc_population": 5000879,
+    "bc_population_centre_population": 4365903,
+    "bc_rural_population": 634976
+  },
+  "geography": {
+    "blocks": 52423,
+    "missing_dguid": 0,
+    "duplicate_dbuid": 0,
+    "unclassified_blocks": 0,
+    "population": 5000879.0,
+    "rural_population": 634976.0,
+    "population_gap": 0.0,
+    "rural_population_gap": 0.0,
+    "blocks_missing_parent_id": 0,
+    "da_fully_rural": 1366,
+    "da_fully_urban": 5928,
+    "da_mixed": 554,
+    "da_unclassified": 0
+  },
+  "spatial": {
+    "bc_regional_district": {
+      "records": 28,
+      "invalid": 0,
+      "empty": 0
+    },
+    "census_division": {
+      "records": 29,
+      "invalid": 0,
+      "empty": 0
+    },
+    "census_subdivision": {
+      "records": 751,
+      "invalid": 5,
+      "empty": 0
+    },
+    "cma_ca": {
+      "records": 28,
+      "invalid": 0,
+      "empty": 0
+    },
+    "dissemination_area": {
+      "records": 7848,
+      "invalid": 6,
+      "empty": 0
+    },
+    "dissemination_block": {
+      "records": 52423,
+      "invalid": 102,
+      "empty": 0
+    },
+    "economic_region": {
+      "records": 8,
+      "invalid": 0,
+      "empty": 0
+    },
+    "population_centre": {
+      "records": 108,
+      "invalid": 0,
+      "empty": 0
+    },
+    "province": {
+      "records": 1,
+      "invalid": 0,
+      "empty": 0
+    },
+    "rural_area": {
+      "records": 1,
+      "invalid": 0,
+      "empty": 0
+    }
+  },
+  "datasets": [
+    {
+      "dataset": "bc_business_counts",
+      "records": 38198,
+      "suppressed": 0,
+      "missing_value_share": 0.0,
+      "latest_reference": "2025-12-01",
+      "suppressed_stored_as_zero": 0
+    },
+    {
+      "dataset": "bc_employment_assistance",
+      "records": 6776,
+      "suppressed": 0,
+      "missing_value_share": null,
+      "latest_reference": null,
+      "suppressed_stored_as_zero": 0
+    },
+    {
+      "dataset": "bc_labour_market_outlook",
+      "records": 153947,
+      "suppressed": 0,
+      "missing_value_share": 0.003968898387107251,
+      "latest_reference": "2035",
+      "suppressed_stored_as_zero": 0
+    },
+    {
+      "dataset": "bc_population",
+      "records": 1657656,
+      "suppressed": 0,
+      "missing_value_share": 0.0,
+      "latest_reference": "2046",
+      "suppressed_stored_as_zero": 0
+    },
+    {
+      "dataset": "bc_regional_districts",
+      "records": 28,
+      "suppressed": 0,
+      "missing_value_share": null,
+      "latest_reference": null,
+      "suppressed_stored_as_zero": 0
+    },
+    {
+      "dataset": "business_counts",
+      "records": 1307089,
+      "suppressed": 0,
+      "missing_value_share": 0.0,
+      "latest_reference": "2026-01",
+      "suppressed_stored_as_zero": 0
+    },
+    {
+      "dataset": "census_income",
+      "records": 660726,
+      "suppressed": 241240,
+      "missing_value_share": 0.36511352663585206,
+      "latest_reference": "2021",
+      "suppressed_stored_as_zero": 0
+    },
+    {
+      "dataset": "census_labour",
+      "records": 13776840,
+      "suppressed": 3792600,
+      "missing_value_share": 0.2752880921895006,
+      "latest_reference": "2021",
+      "suppressed_stored_as_zero": 0
+    },
+    {
+      "dataset": "census_population",
+      "records": 53777,
+      "suppressed": 0,
+      "missing_value_share": 0.0112501627089648,
+      "latest_reference": "2021",
+      "suppressed_stored_as_zero": 0
+    },
+    {
+      "dataset": "commuting",
+      "records": 11627733,
+      "suppressed": 0,
+      "missing_value_share": 0.0,
+      "latest_reference": "2021",
+      "suppressed_stored_as_zero": 0
+    },
+    {
+      "dataset": "digital_road_atlas",
+      "records": 3,
+      "suppressed": 0,
+      "missing_value_share": null,
+      "latest_reference": null,
+      "suppressed_stored_as_zero": 0
+    },
+    {
+      "dataset": "employment_insurance",
+      "records": 175467,
+      "suppressed": 0,
+      "missing_value_share": 0.0,
+      "latest_reference": "2026-09",
+      "suppressed_stored_as_zero": 0
+    },
+    {
+      "dataset": "job_vacancy_wage_survey",
+      "records": 300960,
+      "suppressed": 103314,
+      "missing_value_share": 0.6830442583732057,
+      "latest_reference": "2026-04",
+      "suppressed_stored_as_zero": 0
+    },
+    {
+      "dataset": "labour_force_survey",
+      "records": 55650,
+      "suppressed": 0,
+      "missing_value_share": 0.0,
+      "latest_reference": "2026-10",
+      "suppressed_stored_as_zero": 0
+    },
+    {
+      "dataset": "lmia_negative",
+      "records": 5700,
+      "suppressed": 0,
+      "missing_value_share": null,
+      "latest_reference": null,
+      "suppressed_stored_as_zero": 0
+    },
+    {
+      "dataset": "lmia_positive",
+      "records": 71466,
+      "suppressed": 0,
+      "missing_value_share": null,
+      "latest_reference": null,
+      "suppressed_stored_as_zero": 0
+    },
+    {
+      "dataset": "local_area_profiles",
+      "records": 129125,
+      "suppressed": 1303,
+      "missing_value_share": 0.5727550822846079,
+      "latest_reference": null,
+      "suppressed_stored_as_zero": 0
+    },
+    {
+      "dataset": "remoteness",
+      "records": 1474,
+      "suppressed": 0,
+      "missing_value_share": 0.0020352781546811396,
+      "latest_reference": "2016",
+      "suppressed_stored_as_zero": 0
+    },
+    {
+      "dataset": "small_area_labour_force",
+      "records": 58464,
+      "suppressed": 12,
+      "missing_value_share": 0.02401477832512315,
+      "latest_reference": "2026-08",
+      "suppressed_stored_as_zero": 0
+    }
+  ],
+  "lmia_positive_csd_match_rate": 0.9098452410936669,
+  "issues": [
+    "census_subdivision has 5 invalid geometries.",
+    "dissemination_area has 6 invalid geometries.",
+    "dissemination_block has 102 invalid geometries."
+  ]
+}

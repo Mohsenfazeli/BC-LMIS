@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+
+# Downloaded, staged, and generated analytical data. Rebuild with the pipeline.
+data/raw/
+data/staging/
+data/processed/
+data/spatial/
+outputs/logs/
+*.duckdb
+*.duckdb.wal
+
+.DS_Store
+.env
+*.pem
+credentials*
+secrets*

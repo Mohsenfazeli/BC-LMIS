@@ -1,0 +1,44 @@
+project_name: BC-LMIS
+province_name: British Columbia
+province_code: "59"
+province_abbreviation: BC
+province_dguid: "2021A000259"
+canada_dguid: "2021A000011124"
+census_vintage: 2021
+# Ongoing surveys are kept from this date forward.
+data_start: "2021-01-01"
+# BC Stats local-area profiles are published on a 2020 reference vintage
+# aligned to the 2021 Census geography. That vintage is inside the hub.
+profile_reference_start_year: 2020
+large_cma_population_threshold: 250000
+# Published 2021 Census benchmarks from Table 98-10-0008-01.
+published_census_2021:
+  source: "Statistics Canada, Table 98-10-0008-01"
+  bc_population: 5000879
+  bc_population_centre_population: 4365903
+  bc_rural_population: 634976
+http:
+  retries: 4
+  backoff_seconds: 2.0
+  timeout_seconds: 180
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+geosuite:
+  attribute_page_size: 1000
+  geometry_page_size: 800
+  map_service: "https://geoprod.statcan.gc.ca/geo_wa/rest/services/Geosuite2021_Jan2022/MapServer"
+  attribute_url: "https://geosuite.statcan.gc.ca/geosuite/en/Display/GetChildrenData/{year}/{parent_level}/{child_level}/{parent_dguid}"
+suppressed_tokens:
+  - "x"
+  - "X"
+  - "F"
+  - "f"
+  - ".."
+  - "..."
+  - "n/a"
+  - "N/A"
+  - "na"
+missing_tokens:
+  - "-"
+  - "–"
+  - "—"
+  - ""
