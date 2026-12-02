@@ -1,8 +1,8 @@
 # BC-LMIS
 
-Stage 1 of the British Columbia Labour Market Intelligence System is a local data hub. It collects public federal and provincial labour-market files, builds a 2021 Census geographic database for British Columbia, and stores analysis-ready tables in DuckDB.
+The British Columbia Labour Market Intelligence System has two local stages. Stage 1 is the data hub: it collects public federal and provincial labour-market files, builds a 2021 Census geographic database for British Columbia, and stores analysis-ready tables in DuckDB. Stage 2 is the labour-market explorer: a Dash application that reads that database and lets you map, chart, and compare the published figures.
 
-The hub covers data collection, geographic integration, storage, documentation, and validation. Dashboards, forecasting models, a shortage index, and a policy simulator are later stages.
+Forecasting models, a composite shortage index, and a policy simulator are later stages.
 
 ## What you need
 
@@ -33,6 +33,22 @@ python -m bc_lmis build --dataset geography --skip-geometries
 
 A source that fails is recorded and the other sources continue. The previous silver file for the failed source is left in place. `build` and `refresh` exit with status 1 when any selected source failed.
 
+## Run the explorer
+
+The explorer reads the hub database. Build the hub first, then:
+
+```bash
+python -m bc_lmis explore
+```
+
+Open http://127.0.0.1:8050. The first start writes a query cache and simplified map layers under `data/processed/explorer/`. Those files are derived from the hub and are not committed. Rebuild them without opening the app with:
+
+```bash
+python -m bc_lmis explore --prepare
+```
+
+`--host` and `--port` change the address. The five pages are Overview, Geographic Explorer, Labour Market, Occupations and Industries, and the Temporary Foreign Worker Program. Chart images use the camera icon on each chart, or the map image button. Filtered tables and a selected community profile download as CSV, with the source and reference period included. Which indicators are available, limited, or missing is written in `docs/explorer.md`.
+
 ## Where the data lands
 
 | Path | Contents |
@@ -41,6 +57,7 @@ A source that fails is recorded and the other sources continue. The previous sil
 | `data/processed/silver/` | Standardized extracts |
 | `data/processed/gold/` | Dimension and fact tables |
 | `data/processed/bc_lmis.duckdb` | Analytical database, including `silver_*` tables |
+| `data/processed/explorer/` | Explorer query cache and simplified GeoJSON layers |
 | `data/spatial/` | GeoPackage and GeoParquet boundaries |
 | `outputs/quality_reports/` | Latest quality report and pipeline status |
 | `outputs/excel/` | Excel workbooks from `export-excel`. `00_index.xlsx` lists them |
@@ -78,3 +95,4 @@ pytest
 - `docs/data_dictionary.md` — columns in the gold tables
 - `docs/data_limitations.md` — what each figure can and cannot support
 - `docs/future_data_requests.md` — files that need a government data share
+- `docs/explorer.md` — indicators in the Stage 2 explorer, and the ones that stay limited or missing
