@@ -49,6 +49,10 @@ Statistics Canada long tables use `VALUE` and `STATUS`. Wide census tables pair 
 
 `python -m bc_lmis validate` rewrites the quality report from the files already on disk. `python -m bc_lmis status` prints the last recorded status. `python -m bc_lmis export-excel` writes the processed tables to `outputs/excel/`. Sheets stay within Excel's row limit. Census labour is exported for the total education category, and commuting keeps the non-zero flows. The full tables stay in the DuckDB file.
 
+## Explorer
+
+`python -m bc_lmis explore` serves the Stage 2 application with Dash and Plotly. It opens the hub database read-only and builds `data/processed/explorer/explorer.duckdb` plus simplified GeoJSON under `data/processed/explorer/layers/`. The browser receives one geographic layer at a time. Dissemination blocks stay in the hub and are not drawn. The cache is rebuilt when its version or the hub file changes.
+
 ## What this stage does not do
 
-It does not estimate a cell that the publisher suppressed. It does not scrape the Temporary Foreign Worker employer search site, the COPS interactive site, or any site that does not offer a bulk file. It does not build a dashboard or a projection model.
+It does not estimate a cell that the publisher suppressed. It does not scrape the Temporary Foreign Worker employer search site, the COPS interactive site, or any site that does not offer a bulk file. It does not build a forecasting model, a composite shortage index, or a policy simulator.

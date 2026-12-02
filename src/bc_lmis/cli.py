@@ -20,7 +20,22 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser("validate")
     commands.add_parser("status")
     commands.add_parser("export-excel")
+    explore = commands.add_parser("explore", help="Run the interactive labour-market explorer.")
+    explore.add_argument("--host", default="127.0.0.1")
+    explore.add_argument("--port", type=int, default=8050)
+    explore.add_argument("--prepare", action="store_true", help="Build the explorer cache and exit.")
     args = parser.parse_args(argv)
+    if args.command == "explore":
+        from bc_lmis.explorer.app import create_app
+        from bc_lmis.explorer.cache import cache_database, ensure_cache
+
+        ensure_cache()
+        if args.prepare:
+            print(cache_database())
+            return 0
+        application = create_app()
+        application.run(host=args.host, port=args.port, debug=False)
+        return 0
     if args.command == "export-excel":
         destination = export_excel()
         print(destination)

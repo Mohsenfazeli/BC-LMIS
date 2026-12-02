@@ -5,15 +5,18 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "bc-lmis"
 version = "0.1.0"
-description = "British Columbia Labour Market Intelligence System — Stage 1 data hub"
+description = "British Columbia Labour Market Intelligence System — data hub and labour-market explorer"
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [{name = "BC-LMIS"}]
 dependencies = [
+  "dash>=2.18,<3",
   "duckdb>=1.1",
   "geopandas>=1.0",
+  "kaleido>=0.2",
   "openpyxl>=3.1",
   "pandas>=2.2",
+  "plotly>=5.22",
   "pyarrow>=16",
   "pyogrio>=0.9",
   "pyproj>=3.6",
@@ -30,6 +33,9 @@ bc-lmis = "bc_lmis.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+bc_lmis = ["explorer/assets/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
