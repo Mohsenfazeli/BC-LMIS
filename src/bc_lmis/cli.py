@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 
+from bc_lmis.export.excel import export_excel
 from bc_lmis.pipeline import STATUS_PATH, run_pipeline
 from bc_lmis.validation.report import validate
 
@@ -18,7 +19,12 @@ def main(argv: list[str] | None = None) -> int:
         command.add_argument("--skip-geometries", action="store_true", help="Skip boundary downloads and rebuild attributes only.")
     commands.add_parser("validate")
     commands.add_parser("status")
+    commands.add_parser("export-excel")
     args = parser.parse_args(argv)
+    if args.command == "export-excel":
+        destination = export_excel()
+        print(destination)
+        return 0
     if args.command == "validate":
         report = validate()
         print(json.dumps({"issues": report["issues"], "datasets": len(report["datasets"])}, indent=2))

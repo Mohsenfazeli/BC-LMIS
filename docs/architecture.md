@@ -47,7 +47,7 @@ Statistics Canada long tables use `VALUE` and `STATUS`. Wide census tables pair 
 
 `python -m bc_lmis build` and `python -m bc_lmis refresh` run every dataset in `config/sources.yaml`, or the datasets named with `--dataset`. Sources are ordered by priority. Each source runs in its own error boundary. Status is written to `outputs/quality_reports/pipeline_status.json` after every source, then the gold database and the quality report are rebuilt.
 
-`python -m bc_lmis validate` rewrites the quality report from the files already on disk. `python -m bc_lmis status` prints the last recorded status.
+`python -m bc_lmis validate` rewrites the quality report from the files already on disk. `python -m bc_lmis status` prints the last recorded status. `python -m bc_lmis export-excel` writes the processed tables to `outputs/excel/`. Sheets stay within Excel's row limit. Census labour is exported for the total education category, and commuting keeps the non-zero flows. The full tables stay in the DuckDB file.
 
 ## What this stage does not do
 

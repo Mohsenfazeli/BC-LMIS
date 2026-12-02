@@ -2,14 +2,14 @@
   "datasets": {
     "bc_regional_districts": {
       "status": "success",
-      "started_at": "2026-12-02T18:56:31.178759+00:00",
+      "started_at": "2026-12-02T20:09:31.235449+00:00",
       "output": "/workspace/data/processed/silver/bc_regional_districts.parquet",
-      "finished_at": "2026-12-02T18:56:31.895349+00:00",
+      "finished_at": "2026-12-02T20:09:31.235729+00:00",
       "title": "BC regional district boundaries"
     },
     "geography": {
       "status": "success",
-      "started_at": "2026-12-02T18:56:31.895614+00:00",
+      "started_at": "2026-12-02T20:09:31.236036+00:00",
       "summary": {
         "blocks": 52423,
         "dissemination_areas": 7848,
@@ -30,183 +30,183 @@
         },
         "cached": true
       },
-      "finished_at": "2026-12-02T18:56:31.922525+00:00",
+      "finished_at": "2026-12-02T20:09:31.266301+00:00",
       "title": "British Columbia census geography and rural classification"
     },
     "census_labour": {
       "status": "success",
-      "started_at": "2026-12-02T18:56:31.922742+00:00",
+      "started_at": "2026-12-02T20:09:31.266602+00:00",
       "output": "/workspace/data/processed/silver/census_labour.parquet",
-      "finished_at": "2026-12-02T19:00:47.414104+00:00",
+      "finished_at": "2026-12-02T20:09:31.268196+00:00",
       "title": "2021 Census labour force and education"
     },
     "census_population": {
       "status": "success",
-      "started_at": "2026-12-02T19:00:47.414673+00:00",
+      "started_at": "2026-12-02T20:09:31.268401+00:00",
       "output": "/workspace/data/processed/silver/census_population.parquet",
-      "finished_at": "2026-12-02T19:00:48.946973+00:00",
+      "finished_at": "2026-12-02T20:09:31.268565+00:00",
       "title": "2021 Census population and dwelling counts"
     },
     "job_vacancy_wage_survey": {
       "status": "success",
-      "started_at": "2026-12-02T19:00:48.947459+00:00",
+      "started_at": "2026-12-02T20:09:31.268766+00:00",
       "output": "/workspace/data/processed/silver/job_vacancy_wage_survey.parquet",
-      "finished_at": "2026-12-02T19:01:53.680153+00:00",
+      "finished_at": "2026-12-02T20:09:31.269331+00:00",
       "title": "Job Vacancy and Wage Survey"
     },
     "labour_force_survey": {
       "status": "success",
-      "started_at": "2026-12-02T19:01:53.680630+00:00",
+      "started_at": "2026-12-02T20:09:31.269511+00:00",
       "output": "/workspace/data/processed/silver/labour_force_survey.parquet",
-      "finished_at": "2026-12-02T19:02:59.535507+00:00",
+      "finished_at": "2026-12-02T20:09:31.270558+00:00",
       "title": "Labour Force Survey"
     },
     "lmia_negative": {
       "status": "success",
-      "started_at": "2026-12-02T19:18:50.510044+00:00",
+      "started_at": "2026-12-02T20:09:31.270764+00:00",
       "output": "/workspace/data/processed/silver/lmia_negative.parquet",
-      "finished_at": "2026-12-02T19:19:10.129610+00:00",
+      "finished_at": "2026-12-02T20:09:31.271027+00:00",
       "title": "Negative LMIA employer list"
     },
     "lmia_positive": {
       "status": "success",
-      "started_at": "2026-12-02T19:19:10.130184+00:00",
+      "started_at": "2026-12-02T20:09:31.271195+00:00",
       "output": "/workspace/data/processed/silver/lmia_positive.parquet",
-      "finished_at": "2026-12-02T19:19:41.929157+00:00",
+      "finished_at": "2026-12-02T20:09:31.271422+00:00",
       "title": "Positive LMIA employer list"
     },
     "small_area_labour_force": {
       "status": "success",
-      "started_at": "2026-12-02T19:03:00.102393+00:00",
+      "started_at": "2026-12-02T20:09:31.271580+00:00",
       "output": "/workspace/data/processed/silver/small_area_labour_force.parquet",
-      "finished_at": "2026-12-02T19:03:05.640502+00:00",
+      "finished_at": "2026-12-02T20:09:31.271695+00:00",
       "title": "Small area labour force estimates"
     },
     "bc_labour_market_outlook": {
       "status": "success",
-      "started_at": "2026-12-02T19:03:05.640907+00:00",
+      "started_at": "2026-12-02T20:09:31.271961+00:00",
       "output": "/workspace/data/processed/silver/bc_labour_market_outlook.parquet",
-      "finished_at": "2026-12-02T19:03:10.586217+00:00",
+      "finished_at": "2026-12-02T20:09:31.272121+00:00",
       "title": "WorkBC Labour Market Outlook"
     },
     "bc_population": {
       "status": "success",
-      "started_at": "2026-12-02T19:03:10.586626+00:00",
+      "started_at": "2026-12-02T20:09:31.272277+00:00",
       "output": "/workspace/data/processed/silver/bc_population.parquet",
-      "finished_at": "2026-12-02T19:03:22.023795+00:00",
+      "finished_at": "2026-12-02T20:09:31.272418+00:00",
       "title": "BC sub-provincial population estimates and projections"
     },
     "local_area_profiles": {
       "status": "success",
-      "started_at": "2026-12-02T19:03:22.024296+00:00",
+      "started_at": "2026-12-02T20:09:31.272571+00:00",
       "output": "/workspace/data/processed/silver/local_area_profiles.parquet",
-      "finished_at": "2026-12-02T19:03:27.996402+00:00",
+      "finished_at": "2026-12-02T20:09:31.272746+00:00",
       "title": "BC Stats local area economic profiles"
     },
     "bc_business_counts": {
       "status": "success",
-      "started_at": "2026-12-02T19:14:49.148227+00:00",
+      "started_at": "2026-12-02T20:09:31.272905+00:00",
       "output": "/workspace/data/processed/silver/bc_business_counts.parquet",
-      "finished_at": "2026-12-02T19:14:52.860538+00:00",
+      "finished_at": "2026-12-02T20:09:31.273026+00:00",
       "title": "BC business location counts"
     },
     "bc_employment_assistance": {
       "status": "success",
-      "started_at": "2026-12-02T19:03:31.635298+00:00",
+      "started_at": "2026-12-02T20:09:31.273178+00:00",
       "output": "/workspace/data/processed/silver/bc_employment_assistance.parquet",
-      "finished_at": "2026-12-02T19:03:32.490599+00:00",
+      "finished_at": "2026-12-02T20:09:31.273305+00:00",
       "title": "BC Employment and Assistance caseload"
     },
     "bc_pnp": {
       "status": "manual_required",
-      "started_at": "2026-12-02T19:03:32.490931+00:00",
+      "started_at": "2026-12-02T20:09:31.273458+00:00",
       "detail": "Save the statistical tables you are allowed to redistribute as CSV or Excel\nin data/raw/manual/bc_pnp/. The hub will not scrape the program website.\n",
-      "finished_at": "2026-12-02T19:03:32.491149+00:00",
+      "finished_at": "2026-12-02T20:09:31.273531+00:00",
       "title": "BC Provincial Nominee Program statistical reports"
     },
     "business_counts": {
       "status": "success",
-      "started_at": "2026-12-02T19:03:32.491322+00:00",
+      "started_at": "2026-12-02T20:09:31.273678+00:00",
       "output": "/workspace/data/processed/silver/business_counts.parquet",
-      "finished_at": "2026-12-02T19:05:49.148911+00:00",
+      "finished_at": "2026-12-02T20:09:31.273890+00:00",
       "title": "Canadian Business Counts"
     },
     "census_income": {
       "status": "success",
-      "started_at": "2026-12-02T19:05:49.149505+00:00",
+      "started_at": "2026-12-02T20:09:31.274115+00:00",
       "output": "/workspace/data/processed/silver/census_income.parquet",
-      "finished_at": "2026-12-02T19:06:01.730483+00:00",
+      "finished_at": "2026-12-02T20:09:31.274252+00:00",
       "title": "2021 Census income statistics"
     },
     "commuting": {
       "status": "success",
-      "started_at": "2026-12-02T19:06:01.731091+00:00",
+      "started_at": "2026-12-02T20:09:31.274414+00:00",
       "output": "/workspace/data/processed/silver/commuting.parquet",
-      "finished_at": "2026-12-02T19:09:52.238203+00:00",
+      "finished_at": "2026-12-02T20:09:31.274531+00:00",
       "title": "Census commuting flows"
     },
     "cops": {
       "status": "manual_required",
-      "started_at": "2026-12-02T19:09:52.238872+00:00",
+      "started_at": "2026-12-02T20:09:31.274687+00:00",
       "detail": "COPS does not publish a stable bulk download that this hub can call.\nExport the occupational projection workbook from https://occupations.esdc.gc.ca/\nand save it as data/raw/manual/cops/cops.xlsx. The next refresh will ingest it.\nDo not type projected values into the database by hand.\n",
-      "finished_at": "2026-12-02T19:09:52.239120+00:00",
+      "finished_at": "2026-12-02T20:09:31.275374+00:00",
       "title": "Canadian Occupational Projection System"
     },
     "digital_road_atlas": {
       "status": "success",
-      "started_at": "2026-12-02T19:09:52.239329+00:00",
+      "started_at": "2026-12-02T20:09:31.275578+00:00",
       "output": "/workspace/data/processed/silver/digital_road_atlas.parquet",
-      "finished_at": "2026-12-02T19:10:06.827401+00:00",
+      "finished_at": "2026-12-02T20:09:31.275695+00:00",
       "title": "Digital Road Atlas"
     },
     "employment_insurance": {
       "status": "success",
-      "started_at": "2026-12-02T19:10:06.827789+00:00",
+      "started_at": "2026-12-02T20:09:31.275895+00:00",
       "output": "/workspace/data/processed/silver/employment_insurance.parquet",
-      "finished_at": "2026-12-02T19:11:40.890369+00:00",
+      "finished_at": "2026-12-02T20:09:31.276990+00:00",
       "title": "Employment Insurance beneficiaries"
     },
     "remoteness": {
       "status": "success",
-      "started_at": "2026-12-02T19:14:52.861084+00:00",
+      "started_at": "2026-12-02T20:09:31.277190+00:00",
       "output": "/workspace/data/processed/silver/remoteness.parquet",
-      "finished_at": "2026-12-02T19:14:53.235542+00:00",
+      "finished_at": "2026-12-02T20:09:31.277292+00:00",
       "title": "Index of Remoteness"
     },
     "bc_tfw_registry": {
       "status": "unavailable",
-      "started_at": "2026-12-02T19:11:41.293173+00:00",
+      "started_at": "2026-12-02T20:09:31.277452+00:00",
       "detail": "No public bulk file was found. Searching the website one employer at a time is not a statistical extract and is not implemented. Internal access would be required for a complete registry.\n",
-      "finished_at": "2026-12-02T19:11:41.293182+00:00",
+      "finished_at": "2026-12-02T20:09:31.277455+00:00",
       "title": "BC Temporary Foreign Worker employer registry"
     },
     "esdc_workplace_lmia": {
       "status": "unavailable",
-      "started_at": "2026-12-02T19:11:41.293459+00:00",
+      "started_at": "2026-12-02T20:09:31.277734+00:00",
       "detail": "The public employer list cannot answer workplace-level rural questions. No synthetic workplace file is created.",
-      "finished_at": "2026-12-02T19:11:41.293464+00:00",
+      "finished_at": "2026-12-02T20:09:31.277737+00:00",
       "title": "Workplace-level LMIA microdata"
     },
     "sla_boundaries": {
       "status": "unavailable",
-      "started_at": "2026-12-02T19:11:41.293717+00:00",
+      "started_at": "2026-12-02T20:09:31.278596+00:00",
       "detail": "Names and estimates are stored. No polygon is invented for an area that has no boundary file.",
-      "finished_at": "2026-12-02T19:11:41.293722+00:00",
+      "finished_at": "2026-12-02T20:09:31.278607+00:00",
       "title": "Self-contained labour area boundaries"
     },
     "workbc_service_reports": {
       "status": "manual_required",
-      "started_at": "2026-12-02T19:11:41.293957+00:00",
+      "started_at": "2026-12-02T20:09:31.278882+00:00",
       "detail": "The Labour Market Outlook files are ingested separately. Outcome and\njob-seeker microdata are not public. If a public statistical table is\nreleased as CSV or Excel, place it in data/raw/manual/workbc_service_reports/.\n",
-      "finished_at": "2026-12-02T19:11:41.294229+00:00",
+      "finished_at": "2026-12-02T20:09:31.279011+00:00",
       "title": "WorkBC employment-service outcome reports"
     }
   },
-  "updated_at": "2026-12-02T19:19:41.929157+00:00",
+  "updated_at": "2026-12-02T20:09:31.279011+00:00",
   "gold": {
     "status": "success",
     "database": "/workspace/data/processed/bc_lmis.duckdb",
-    "finished_at": "2026-12-02T19:20:35.440479+00:00"
+    "finished_at": "2026-12-02T20:10:23.670971+00:00"
   },
   "validation": {
     "status": "success",

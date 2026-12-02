@@ -1,6 +1,6 @@
 # BC-LMIS data quality report
 
-Generated 2026-12-02T19:20:39.498452+00:00.
+Generated 2026-12-02T20:10:39.973929+00:00.
 
 ## Geography
 

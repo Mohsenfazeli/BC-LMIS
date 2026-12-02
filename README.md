@@ -21,6 +21,7 @@ python -m bc_lmis build
 python -m bc_lmis refresh
 python -m bc_lmis validate
 python -m bc_lmis status
+python -m bc_lmis export-excel
 ```
 
 `build` reuses a file that was already downloaded. `refresh` downloads again. Either command accepts `--dataset` more than once:
@@ -42,6 +43,7 @@ A source that fails is recorded and the other sources continue. The previous sil
 | `data/processed/bc_lmis.duckdb` | Analytical database, including `silver_*` tables |
 | `data/spatial/` | GeoPackage and GeoParquet boundaries |
 | `outputs/quality_reports/` | Latest quality report and pipeline status |
+| `outputs/excel/` | Excel workbooks from `export-excel`. `00_index.xlsx` lists them |
 | `data/raw/manual/<dataset>/` | Drop folder for sources that have no bulk download |
 
 ## Geographic classification
